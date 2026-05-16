@@ -134,11 +134,10 @@
 
             const offset = slides[activeIndex].offsetLeft;
             const slidesPerView = getSlidesPerView();
+            const currentNumber = Math.min(slides.length, activeIndex + slidesPerView);
 
             track.style.transform = `translateX(-${offset}px)`;
-            current.textContent = String(activeIndex + 1);
-
-
+            current.textContent = String(currentNumber);
         };
 
         const goToSlide = (index) => {
@@ -155,7 +154,7 @@
 
         const startAutoplay = () => {
             stopAutoplay();
-            // autoplayId = window.setInterval(() => goToSlide(activeIndex + 1), autoplayDelay);
+            autoplayId = window.setInterval(() => goToSlide(activeIndex + 1), autoplayDelay);
         };
 
         previousButton.addEventListener('click', () => {
